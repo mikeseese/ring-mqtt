@@ -1,4 +1,8 @@
-FROM node:jod-alpine
+# Fork change: pinned to an exact Node version, Alpine release, and digest, so the runtime
+# only changes here and .github/workflows/runtime-check.yml can tell weekly
+# whether it is vulnerable. Bump all three together:
+#   docker buildx imagetools inspect node:<version>-alpine<release>
+FROM node:22.23.5-alpine3.24@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
 
 ENV LANG="C.UTF-8" \
     PS1="$(whoami)@$(hostname):$(pwd)$ " \
